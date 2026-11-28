@@ -1,49 +1,76 @@
-# Bookings and orders backend: Google Apps Script
+# Backend: Google Apps Script
 
-`Code.gs` matches the live script at the site's web app URL: the **Coffee Cart & Events Booking** backend plus an order action. It's owned and deployed by **redmelitante@gmail.com**.
+`Code.gs` is the website's backend. It runs in **redmelitante@gmail.com**'s Google account, at the web app URL set as `PUBLIC_FORMS_ENDPOINT` on Cloudflare.
 
-| Request | POST `action` | Email to `CONFIG.notifyEmail` | Google Calendar |
-| --- | --- | --- | --- |
-| **Coffee cart booking** | `book` | thecallroombydc@gmail.com and redmelitante@gmail.com | Yellow **PENDING** event on the cart's calendar (`CONFIG.calendarId`) at the requested 30-minute slot |
-| **Pickup order** | `order` | thecallroombydc@gmail.com and redmelitante@gmail.com | Nothing |
-| **Customer cancels a booking** (My account page) | `cancel` | thecallroombydc@gmail.com and redmelitante@gmail.com | The booking's event is renamed **CANCELLED - …** and turned **red** (kept as a record; delete it whenever you like) |
+| What | How it works |
+| --- | --- |
+| **Coffee cart booking** (`book`) | Yellow **PENDING** event on the cart calendar (`CONFIG.calendarId`), plus an email to `CONFIG.notifyEmail` |
+| **Booking cancellation** (`cancel`, from My account) | The event turns red ("CANCELLED"), plus an email |
+| **Order: pickup or in-hospital delivery** (`order`) | Saved in the **orders Sheet**, plus an email to `CONFIG.notifyEmail`. Customers who gave an email get updates |
+| **Order numbers** (`reserve`) | CR-1001, CR-1002, … reserved before the QR payment step |
+| **Delivery settings / order status** (`settings`, `status`) | Read by checkout and the confirmation pages |
+| **Staff screen** (`staff`) | List today's orders, change status, pause delivery, view receipts. Needs the **staff key** |
 
-`CONFIG.notifyEmail` is a comma-separated list; `MailApp.sendEmail` emails every address in it.
+## One-time setup (about 10 minutes)
 
-How bookings work:
-- The website sends `date`, `session` (the 30-minute slot the customer's start time falls in, 7:00 AM to 8:00 PM), `package` and `packageLabel`, `guestCount`, `location`, `name`, `phone`, and a `note`. The note holds the event type, the full service window, the customer's email and the theme.
-- Slots and dates are never blocked. Overlapping requests show as overlapping PENDING events, and staff confirm by phone.
+1. **Receipts folder access.** The script saves receipt screenshots to the Drive folder `1FM5SnPUdqiIb_3hFnmqkB_U6XNWKRZAx` (`ORDERS.receiptsFolderId`). If that folder isn't owned by redmelitante@gmail.com, open it in Drive, click **Share**, and add redmelitante@gmail.com as **Editor**. Keep it **Restricted**: don't make it public. Staff see receipts through the staff screen, not through Drive.
+2. **Update the script.** In script.google.com (signed in as redmelitante@gmail.com), open the project for the web app URL. Replace everything in `Code.gs` with this file and click **Save**.
+3. **Time zone.** **Project Settings** (gear icon) → Time zone **(GMT+08:00) Manila**.
+4. **Run `setup`.** Pick **setup** in the function dropdown and click **Run**. Allow the permissions it asks for (Sheets, Drive, Gmail, Calendar). On "Google hasn't verified this app", click **Advanced → Go to … (unsafe)**. Then open **Executions** and read the log:
+   - **Sheet:** the link to the new **"The Callroom — Orders & Delivery"** spreadsheet. Bookmark it.
+   - **Staff key:** a 20-character code. Staff enter it once on the staff screen. Keep it private.
+   - **Receipts folder OK:** if it says it can't open the folder instead, redo step 1 and run `setup` again.
 
-How cancelling works (`cancelBookingRequest`):
-- When a booking is made, the script stores a random **cancel code** on its calendar event (event tags `cancelToken` and `status`) and replies with `bookingId` (the event ID) and `cancelToken`. The website saves both with the booking in the customer's browser.
-- On **My account → Coffee cart bookings**, each upcoming booking has a **Cancel booking** button, with a confirm step. It POSTs `{ action: "cancel", bookingId, cancelToken }`.
-- The script cancels only if the code matches that event. A wrong code and an unknown booking get the same `NOT_FOUND` answer, so codes can't be guessed. Bookings whose date has passed return `TOO_LATE`. Cancelling twice is harmless.
-- Bookings made before this update, or through the email hand-off, have no code. For those, the page shows "Need to cancel? Call 0932 723 3849 or message us" instead of a button.
-- The owner can still rename or recolour events (e.g. to CONFIRMED); a customer cancel still works and turns the event red.
+   `setup` is safe to run again. It keeps the existing Sheet, settings and staff key.
+5. **Deploy a new version** (keeps the same URL): **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**.
+6. **Protect the staff screen with Cloudflare Access** (free for up to 50 users):
+   - Cloudflare dashboard → **Zero Trust → Access → Applications → Add an application → Self-hosted**.
+   - **Application domain:** `callroomcoffee.com`, path `staff`. Add a second one for path `staff/*`.
+   - **Policy:** Action **Allow**, Include → **Emails**: `redmelitante@digitalservicesmaster.com`. Add more staff emails here later.
+   - **Login method:** One-time PIN. Staff get a code by email.
+   - The staff key is still needed on top of this. The `*.workers.dev` address isn't covered by Access, so turn it off after launch (Worker → Settings → Domains & Routes).
+7. **Open** `https://callroomcoffee.com/staff/deliveries` on the staff phone, sign in, enter the staff key, and tap **"Tap to turn on sound alerts"**.
 
-How orders work (`createOrderRequest`):
-- The website sends `{ action: "order", order: { no, name, phone, email, fulfillment, when, slot, pay, items: [{ name, opts, qty, total }], total } }`. Top-level fields (and `address`, `price`, `options`) are accepted too.
-- Every field is cleaned: control characters and newlines removed, lengths capped, quantities kept between 1 and 99, amounts must be numbers.
-- The email lists the customer's name, phone and email, the fulfillment details and address, payment, every item, and the total.
-- Missing name, phone or items returns `{ error: "MISSING_FIELDS", message: "Please provide your name, phone number, and order items." }` and sends nothing.
+If you deploy the new script before running `setup`, nothing breaks. Orders are still emailed as before, and delivery stays hidden until the Sheet exists.
 
-Any `{ error, message }` reply makes the website show the customer an error, so they can try again.
+## The orders Sheet
 
-On the website, `FORMS_HANDLES_ORDERS = true` in `src/lib/site.js` sends orders to this script. Set it to `false` to fall back to the email-app hand-off (To thecallroombydc@gmail.com, CC redmelitante@gmail.com).
+| Tab | What it's for |
+| --- | --- |
+| **Orders** | One row per order: status, payment method and status, Ref No., receipt file, customer, delivery details, a time for each status, and minutes from order to delivered. The script writes it; you can read, filter or export it. |
+| **Settings** | `delivery_enabled` (the pause switch), `delivery_days`, `delivery_start`, `delivery_end`, `slot_minutes`, `max_per_slot` (6), `asap_minutes` (20), `qr_account_name`. Edit the **value** column; changes apply within 30 seconds. |
+| **Departments**, **Floors** | Dropdown lists at checkout, one per row. **These are placeholders**: replace them with the hospital's lists. |
+| **Report** | Deliveries per day with average minutes, top departments, busiest hours. Updates automatically. |
 
-## Updating the live script
+## How a QR Ph order works
 
-After changing `Code.gs`, paste it into the Apps Script project, save, then go to **Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy**. The URL stays the same.
+1. At checkout the customer gets an order number (e.g. CR-1007), saves or scans the shop's QR, pays the **exact amount** (they can copy it), and enters the **Ref No.** They can also upload a receipt screenshot.
+2. The order arrives as **Check payment**: an email, and a card on the staff screen with a sound alert.
+3. Staff find the payment in the shop's GCash app by **amount and Ref No.**, then tap **Payment received · start**. The customer's confirmation page updates and they get a "confirmed" email.
+   - **Always check the real account.** Screenshots can be faked or reused.
+   - The staff screen warns if a Ref No. was already used on another order.
+   - If the payment can't be found within 10 minutes, tap **Issue** and call the customer.
+4. **Delivery:** Preparing → Out for delivery → Delivered. **Pickup:** Preparing → Ready → Picked up. The customer is emailed when the order goes out and when it's delivered (or when it's ready, for pickup).
 
-## Setup checklist
+Cash on delivery (delivery only) skips the payment check. The staff card shows **"Collect ₱X cash"**, and the payment is marked collected when the order is delivered.
 
-1. In the Apps Script project (signed in as redmelitante@gmail.com), open **Project Settings** (gear icon) and check the **Time zone** is **(GMT+08:00) Manila**. Otherwise every slot is off by hours.
-2. Check redmelitante@gmail.com can **make changes to events** on the calendar in `CONFIG.calendarId`.
-3. The deployment should be a **Web app**, with **Execute as: Me** and **Who has access: Anyone**.
-4. Merge the website pull request. Then in Cloudflare (the Worker → **Settings → Build → Variables and secrets**), set `PUBLIC_FORMS_ENDPOINT` to the `/exec` URL and trigger a new build. The variable is read at build time.
+## Limits to know
+
+- **Email:** free Gmail sends to about **100 recipients a day**. Each order emails 2 staff addresses, plus up to 3 customer updates. With many orders, move the script to a Google Workspace account (1,500 a day) or a transactional email service.
+- **Script run time:** free accounts get about **90 minutes of script time a day**. The staff screen checks every 20 seconds and customer trackers every 30 seconds while open, roughly 0.5 s each. That's fine for normal use. Close the staff screen when the shop is closed.
+- **SMS:** `notifyCustomerSms_` is an empty hook for a future SMS provider. It only runs for customers who ticked "Text me…".
+
+## Changing things later
+
+- **Notification emails:** `CONFIG.notifyEmail` (comma-separated). **Cart calendar:** `CONFIG.calendarId`. **Receipts folder:** `ORDERS.receiptsFolderId`.
+- **Delivery hours, slot size, pause, lists:** in the Sheet (no code change).
+- **The QR code:** replace `public/images/qrph-gcash.png` in the website repo (same name), and update `qr_account_name` in Settings.
+- After editing `Code.gs`: **Deploy → Manage deployments → Edit → New version → Deploy**.
 
 ## If something goes wrong
 
-- **The website says "We couldn't send your request"**: open the script and click **Executions** on the left to see the latest error.
-- **`CONFIG_ERROR`**: the script can't open the calendar in `CONFIG.calendarId`. Check the ID and the calendar's sharing.
-- **Events at the wrong time**: the project time zone isn't Asia/Manila.
+- **The website says it couldn't send:** open the script → **Executions** for the error.
+- **"Run setup() first" in Executions:** do step 4.
+- **`CONFIG_ERROR` on bookings:** the script can't open the calendar in `CONFIG.calendarId`.
+- **Times are off by hours:** the project time zone isn't Manila (step 3).
+- **Staff screen says the key wasn't accepted:** run `setup` and use the key from the log. It only changes if someone deletes the `STAFF_KEY` script property.

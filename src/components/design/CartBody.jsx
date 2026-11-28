@@ -56,14 +56,14 @@ export default class CartBody extends Logic {
 <aside aria-label="Order summary" style="flex: 1 1 320px; min-width: 0; background: #2B1A12; color: #F7F0E4; border-radius: 24px; padding: 28px; display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 24px">Summary</h2>
 <div style="display: flex; justify-content: space-between; font-size: 16px"><span>Items ({count})</span><span style="font-family: 'IBM Plex Mono', monospace">{subtotal}</span></div>
-<div style="display: flex; justify-content: space-between; font-size: 16px"><span>Pickup</span><span style="font-family: 'IBM Plex Mono', monospace">Free</span></div>
+<div style="display: flex; justify-content: space-between; font-size: 16px"><span>Pickup or in-hospital delivery</span><span style="font-family: 'IBM Plex Mono', monospace">Free</span></div>
 <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 14px; border-top: 1px dashed #5A3A28"><span style="font-weight: 700; font-size: 18px">Total</span><span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 26px">{subtotal}</span></div>
 <div style="display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #3A261B; font-size: 14px; line-height: 1.5; color: #EADBC4">
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#E0A458" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>
-Pick up at the 2nd floor kiosk, Madonna Hospital. No delivery.
+Pick up at the 2nd floor kiosk, or get free delivery anywhere inside Madonna Hospital.
 </div>
-<a href={hasItems ? '/checkout' : undefined} aria-disabled={hasItems ? undefined : 'true'} style={`display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 999px; background: ${hasItems ? '#E0A458' : '#E3D5BF'}; color: ${hasItems ? '#2B1A12' : '#7A624C'}; font-weight: 800; font-size: 17px; text-decoration: none`}>Choose pickup time</a>
-<span style="text-align: center; font-size: 13px; color: #EADBC4">GCash · Maya · Card</span>
+<a href={hasItems ? '/checkout' : undefined} aria-disabled={hasItems ? undefined : 'true'} style={`display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 999px; background: ${hasItems ? '#E0A458' : '#E3D5BF'}; color: ${hasItems ? '#2B1A12' : '#7A624C'}; font-weight: 800; font-size: 17px; text-decoration: none`}>Choose pickup or delivery</a>
+<span style="text-align: center; font-size: 13px; color: #EADBC4">QR Ph (GCash, Maya, any bank) · Cash on delivery</span>
 </aside>
 </div>
 </div>

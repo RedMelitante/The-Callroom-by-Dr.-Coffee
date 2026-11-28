@@ -2,23 +2,38 @@
 import { Fragment } from 'preact';
 import { DCLogic } from '../../lib/dc.js';
 import { peso } from '../../lib/catalog.js';
-import { KIOSK_LANDMARK, ONLINE_PAYMENTS } from '../../lib/site.js';
+import { KIOSK_LANDMARK } from '../../lib/site.js';
+import { getOrderStatus } from '../../lib/orders.js';
 
 class Logic extends DCLogic {
-constructor(p) { super(p); this.state = { order: null, ready: false }; }
+constructor(p) { super(p); this.state = { order: null, ready: false, live: null }; }
 componentDidMount() {
 let order = null;
 try { order = JSON.parse(sessionStorage.getItem('callroom:last-order') || 'null'); } catch { /* ignore */ }
+if (order && order.mode === 'delivery') { location.replace('/order/delivery'); return; }
 this.setState({ order, ready: true });
+if (order && order.trackToken) {
+this.poll = () => getOrderStatus(order.no, order.trackToken).then((live) => this.setState({ live })).catch(() => {});
+this.poll();
+this.timer = setInterval(() => { if (!document.hidden) this.poll(); }, 30000);
 }
+}
+componentWillUnmount() { clearInterval(this.timer); }
 renderVals() {
 const o = this.state.order;
+const live = this.state.live;
+const qr = !!(o && o.payment && o.payment.method === 'qrph_manual');
+const paid = (live && live.paymentStatus) || (o && o.paymentStatus);
+const status = (live && live.status) || (o && o.status) || '';
+const stage = status === 'ready' || status === 'picked_up' ? 2 : status === 'preparing' ? 1 : 0;
 const first = o ? o.name.split(' ')[0] : '';
 const tail = KIOSK_LANDMARK ? ` ${KIOSK_LANDMARK}` : '';
 return {
 has: !!o, none: this.state.ready && !o,
 thanks: o ? (o.via === 'email' ? `Thanks, ${first}. Your email app has opened with your order: press send so it reaches us. We'll start brewing a few minutes before your pickup time.` : `Thanks, ${first}. We'll start brewing a few minutes before your pickup time.`) : '',
-payTag: o ? (ONLINE_PAYMENTS ? `Paid · ${o.pay}` : `Pay at pickup · ${o.pay}`) : '',
+payTag: o ? (qr ? (paid === 'confirmed' ? 'QR Ph · Paid' : 'QR Ph · checking') : `Pay at pickup · ${o.pay}`) : '',
+bars: ['Received', 'Brewing', 'Ready'].map((label, i) => ({ label, bg: i <= stage ? '#2F6F6A' : '#A9CCC6' })),
+statusNote: !o ? '' : status === 'issue' ? `There's a problem with your order. We'll call you at ${o.phone}.` : status === 'checking' ? `We're matching your QR payment (Ref …${String(o.payment.ref || '').replace(/\D/g, '').slice(-5)}). This usually takes 1–2 minutes, and we start brewing right after.` : status === 'ready' ? 'Your order is ready at the kiosk.' : '',
 no: o?.no, pickup: o ? `${o.when}, ${o.slot.replace(' · ~15 min', '')}` : '',
 items: o ? o.items.map((i) => ({ label: `${i.name} · ${i.size === 'Large' ? 'L' : 'R'}${i.qty > 1 ? ` ×${i.qty}` : ''}`, price: peso(i.total) })) : [],
 total: o ? peso(o.total) : '',
@@ -29,7 +44,7 @@ step3: `Look for the kiosk${tail}. Show order no. ${o?.no || ''}.`
 
 export default class ConfirmationBody extends Logic {
   render() {
-    const { has, items, no, none, payTag, pickup, step3, thanks, total } = this.renderVals();
+    const { bars, has, items, no, none, payTag, pickup, statusNote, step3, thanks, total } = this.renderVals();
     return (
       <Fragment>
 <div style="width: 100%; font-family: 'DM Sans', system-ui, sans-serif; color: #2B1A12; background: #F7F0E4; padding: clamp(28px, 5vw, 64px) clamp(20px, 4vw, 40px) clamp(56px, 7vw, 96px); box-sizing: border-box">
@@ -45,6 +60,7 @@ export default class ConfirmationBody extends Logic {
 <span style="width: 60px; height: 60px; border-radius: 999px; background: #2F6F6A; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" /></svg></span>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 5vw, 60px); letter-spacing: -0.03em; line-height: 1">Prescription received.</h1>
 <p style="margin: 0; font-size: 18px; color: #5A3A28; line-height: 1.6">{thanks}</p>
+{statusNote ? <p role="status" style="margin: 0; padding: 12px 14px; border-radius: 12px; background: #DCEBE8; color: #1F4F4B; font-size: 15px; line-height: 1.5">{statusNote}</p> : null}
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
@@ -59,9 +75,7 @@ export default class ConfirmationBody extends Logic {
 </div>
 </div>
 <div style="margin-top: auto; padding: 16px 22px; background: #DCEBE8; color: #1F4F4B; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: 13px; font-weight: 700">
-<span style="display: flex; flex-direction: column; gap: 6px"><span style="height: 6px; border-radius: 999px; background: #2F6F6A"></span>Received</span>
-<span style="display: flex; flex-direction: column; gap: 6px"><span style="height: 6px; border-radius: 999px; background: #A9CCC6"></span>Brewing</span>
-<span style="display: flex; flex-direction: column; gap: 6px"><span style="height: 6px; border-radius: 999px; background: #A9CCC6"></span>Ready</span>
+{bars.map((b) => (<span key={b.label} style="display: flex; flex-direction: column; gap: 6px"><span style={`height: 6px; border-radius: 999px; background: ${b.bg}`}></span>{b.label}</span>))}
 </div>
 </div>
 

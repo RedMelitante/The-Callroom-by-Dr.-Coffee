@@ -4,5 +4,7 @@ Disallow: /cart
 Disallow: /checkout
 Disallow: /account
 Disallow: /order/confirmed
+Disallow: /order/delivery
+Disallow: /staff
 
 Sitemap: https://callroomcoffee.com/sitemap-index.xml

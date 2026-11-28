@@ -37,7 +37,7 @@ export default class CartDrawer extends Logic {
 <div style="display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; border-bottom: 1px solid #E3D5BF">
 <div style="display: flex; flex-direction: column; gap: 2px">
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px">Your order</h2>
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5A3A28">{count} {count === 1 ? 'item' : 'items'} · pickup at the 2nd floor kiosk</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5A3A28">{count} {count === 1 ? 'item' : 'items'} · pickup or free in-hospital delivery</span>
 </div>
 <button type="button" ref={closeRef} onClick={close} aria-label="Close cart" style="width: 44px; height: 44px; box-sizing: border-box; border-radius: 999px; border: 1.5px solid #D6C3A5; background: transparent; color: #2B1A12; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
 </div>
@@ -67,7 +67,7 @@ export default class CartDrawer extends Logic {
 </div>
 {hasItems ? (<div style="padding: 20px 24px 24px; border-top: 1px solid #E3D5BF; background: #FFFBF4; display: flex; flex-direction: column; gap: 14px">
 <div style="display: flex; justify-content: space-between; font-size: 16px"><span>Subtotal</span><span style="font-family: 'IBM Plex Mono', monospace; font-weight: 600; font-size: 18px">{subtotal}</span></div>
-<a href="/checkout" style="display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 999px; background: #2B1A12; color: #F7F0E4; font-weight: 700; font-size: 16px; text-decoration: none">Checkout · pickup</a>
+<a href="/checkout" style="display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 999px; background: #2B1A12; color: #F7F0E4; font-weight: 700; font-size: 16px; text-decoration: none">Checkout</a>
 <a href="/cart" style="text-align: center; font-weight: 700; font-size: 15px; color: #8A4F17">View full cart</a>
 </div>) : null}
 </aside>

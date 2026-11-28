@@ -31,8 +31,10 @@ npm run dev        # http://localhost:4321
 | `/order` | Order Ahead catalog (`?series=Milk` opens a tab) | `MenuBody` |
 | `/products/[slug]` | Drink detail, one page per drink (16) | `ProductBody` |
 | `/cart` | Cart (plus the slide-out drawer on every page) | `CartBody`, `CartDrawer` |
-| `/checkout` | Pickup checkout: contact → time → payment → review | `CheckoutBody` |
-| `/order/confirmed` | Order confirmation | `ConfirmationBody` |
+| `/checkout` | Checkout: details → pickup or in-hospital delivery → QR Ph or cash → review | `CheckoutBody` |
+| `/order/confirmed` | Pickup order confirmation, with live status | `ConfirmationBody` |
+| `/order/delivery` | Delivery tracker: Received → Payment check → Preparing → Out for delivery → Delivered (not indexed) | `DeliveryConfirmationBody` |
+| `/staff/deliveries` | Staff screen: today's orders, payment check, statuses, pause delivery (not indexed; protect with Cloudflare Access) | `StaffDeliveriesBody` |
 | `/coffee-cart-events` | Coffee Cart & Events | `EventsBody` |
 | `/coffee-cart-events-booking-now` | Coffee cart booking (`?package=light` preselects) | `BookingBody` |
 | `/about-us` | About | `AboutBody` |
@@ -55,28 +57,31 @@ Old WordPress URLs redirect: `/shop` → `/menu`, `/coffee-cart` → `/coffee-ca
 | `src/lib/hours.js` | Opening hours (Manila time), open/closed pill, pickup slots |
 | `src/lib/cart.js` | Cart, saved in the browser and shared across pages |
 | `src/lib/submit.js` | Sends orders and booking requests |
+| `src/lib/orders.js` | Delivery settings, time slots, order status, staff calls |
+| `public/images/qrph-gcash.png` | The shop's QR Ph code shown at checkout |
 | `src/styles/global.css` | Tailwind v4 `@theme` tokens, focus ring, blog article styles |
 | `src/content/blog/` | Blog posts (Markdown) |
 | `public/images/` | All design images (WebP) |
 | `public/_headers` | Cloudflare response headers |
 | `wrangler.jsonc` | Cloudflare Worker config |
 | `scripts/cloudflare-redirects.mjs` | Generates the 301 redirects (`dist/_redirects`) on each build |
-| `integrations/google-apps-script/` | Form service: emails orders and bookings, puts bookings on Google Calendar |
+| `integrations/google-apps-script/` | Backend: bookings on Google Calendar, orders and deliveries in a Google Sheet, emails, staff screen |
 | `design/` | The original Claude Design handoff bundle |
 
 ## How orders and bookings reach the shop
 
-There is no store backend yet, so the site works like this:
+The backend is a Google Apps Script plus a Google Sheet (no store backend yet):
 
 - **Bookings and orders backend:** [`integrations/google-apps-script/`](integrations/google-apps-script/README.md) holds the Google Apps Script deployed by redmelitante@gmail.com. Set its `/exec` URL as `PUBLIC_FORMS_ENDPOINT`. Then:
   - **coffee cart bookings** POST `action: "book"`. The script adds a yellow PENDING event to the cart's Google Calendar at the requested 30-minute slot and emails thecallroombydc@gmail.com and redmelitante@gmail.com;
-  - **pickup orders** POST `action: "order"` (`FORMS_HANDLES_ORDERS = true` in `src/lib/site.js`). The script emails the order to the same two addresses. No calendar event.
+  - **orders** (pickup or in-hospital delivery) POST `action: "order"` (`FORMS_HANDLES_ORDERS = true` in `src/lib/site.js`). The script saves each order in the orders Sheet and emails it to the same two addresses. No calendar event. Staff run orders from `/staff/deliveries`, and customers who gave an email get status updates. Setup: [the integration README](integrations/google-apps-script/README.md).
   - **customers can cancel a booking** from **My account → Coffee cart bookings**. The site POSTs `action: "cancel"` with the booking's saved ID and cancel code; the script turns the event red (CANCELLED) and emails both addresses.
 - **If `PUBLIC_FORMS_ENDPOINT` is not set**, bookings and orders use the email hand-off: the customer's email app opens with the order or request filled in, addressed to thecallroombydc@gmail.com with a copy (CC) to the addresses in `REQUESTS_CC` (`src/lib/site.js`). The confirmation screen tells them to press send. Nothing goes on the calendar in this mode.
-- **Payment** is taken at the kiosk for now (`ONLINE_PAYMENTS = false` in `src/lib/site.js`). The checkout still lets customers choose GCash, Maya or card, but the site never collects card details. Turning on online payment needs a payment provider (e.g. PayMongo) through a backend.
+- **Payment:** the shop's static QR Ph code (`QR_IMAGE`, `QR_ACCOUNT_NAME` in `src/lib/site.js`). Customers pay the exact amount and enter the Ref No.; staff check it in the GCash app before preparing. Cash on delivery is offered for delivery orders only. No payment gateway, and the site never collects card details.
+- **In-hospital delivery** (free, no minimum): hours, days, 15-minute slots, max orders per slot, pause and the department/floor lists come from the Sheet's Settings tab. Without the backend, delivery is hidden and checkout is pickup only.
 - **My account** shows the orders, bookings and details saved in that browser (`ACCOUNTS_ENABLED = false`). Real sign-in needs a backend.
 
-The handoff targets **Medusa v2** for the store backend. When it is ready, swap `src/lib/catalog.js`, `src/lib/cart.js` and `src/lib/submit.js` for Medusa Store API calls, then set `ONLINE_PAYMENTS` and `ACCOUNTS_ENABLED` to `true` to show the design's payment and sign-in screens.
+The handoff targets **Medusa v2** for the store backend. When it is ready, swap `src/lib/catalog.js`, `src/lib/cart.js` and `src/lib/submit.js` for Medusa Store API calls, then set `ACCOUNTS_ENABLED` to `true` to show the design's sign-in screens.
 
 ## Still to fill in
 
@@ -85,6 +90,7 @@ These are hidden on the site until they are filled in:
 - **Kiosk landmark** for the Visit Us directions and the pickup slip: `KIOSK_LANDMARK` in `src/lib/site.js`.
 - **"Drink Coffee and Do Good" cause text** on the About page: `DO_GOOD_TEXT` in `src/lib/site.js`.
 - **Cup sizes in ounces** on drink pages: `SIZE_OZ` in `src/lib/catalog.js`.
+- **Hospital departments and floors** for delivery: the Departments and Floors tabs of the orders Sheet (placeholders until replaced).
 
 Also worth doing:
 

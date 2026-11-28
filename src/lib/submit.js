@@ -5,7 +5,7 @@
 import { FORMS_ENDPOINT, FORMS_HANDLES_ORDERS, CONTACT, REQUESTS_CC } from './site.js';
 
 // POSTs JSON to the form endpoint and returns its reply; throws on a failed or rejected request.
-async function postToEndpoint(body) {
+export async function postToEndpoint(body) {
   // Google Apps Script web apps don't answer CORS preflights, so send JSON as text/plain there
   // (a "simple" request). Other services get a normal JSON request.
   const appsScript = /^https:\/\/script\.google\.com\//.test(FORMS_ENDPOINT);
