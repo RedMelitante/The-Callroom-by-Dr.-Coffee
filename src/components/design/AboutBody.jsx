@@ -6,7 +6,7 @@ import { DO_GOOD_TEXT } from '../../lib/site.js';
 class Logic extends DCLogic {
 renderVals() {
 return { team: [
-{ role: 'At the kiosk', caption: 'Brewing from 6AM on the 2nd floor.', src: '/images/baristas-three.webp', alt: 'Three Callroom baristas at the counter' },
+{ role: 'At the kiosk', caption: 'Brewing from 7AM on the 2nd floor.', src: '/images/baristas-three.webp', alt: 'Three Callroom baristas at the counter' },
 { role: 'On the coffee cart', caption: 'Serving events across CDO.', src: '/images/team-at-cart.webp', alt: 'The coffee cart team outdoors' },
 { role: 'At hospital events', caption: 'We already know the building.', src: '/images/stall-baristas.webp', alt: 'Two baristas at the Dr. Coffee stall' },
 { role: 'At your celebration', caption: 'Setup to teardown, handled by our team.', src: '/images/barista-guest.webp', alt: 'Barista and team member at the cart' }
@@ -79,7 +79,7 @@ export default class AboutBody extends Logic {
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(30px, 4vw, 48px); letter-spacing: -0.025em; line-height: 1.05; color: #1F4F4B">Drink Coffee and Do Good</h2>
 {DO_GOOD_TEXT ? <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #1F4F4B">{DO_GOOD_TEXT}</p> : null}
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #1F4F4B"><strong>Come find us.</strong> We’re on duty Monday to Saturday, 6 AM to 6 PM, on the 2nd floor of Madonna Hospital along JV Serina Street. Walk-ins welcome, no appointment needed.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #1F4F4B"><strong>Come find us.</strong> We’re on duty Monday to Saturday, 7 AM to 5 PM, on the 2nd floor of Madonna Hospital along JV Serina Street. Walk-ins welcome, no appointment needed.</p>
 </div>
 <a href="/order" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 999px; background: #2B1A12; color: #F7F0E4; font-weight: 700; text-decoration: none">Order Ahead</a>
 </div>

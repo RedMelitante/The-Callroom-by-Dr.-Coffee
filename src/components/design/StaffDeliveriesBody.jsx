@@ -150,7 +150,7 @@ counts: [{ label: 'New', n: n(['checking', 'new']), color: '#E0A458' }, { label:
 groups, empty: s.loadedOnce && !groups.length,
 done: doneList, doneCount: doneList.length, avgMin: timed.length ? Math.round(timed.reduce((a, d) => a + Number(d.min), 0) / timed.length) : '—',
 doneTitle: tab === 'delivery' ? 'Delivered today' : 'Picked up today',
-hours: data ? `Delivery hours: ${to12(data.deliveryStart)} – ${to12(data.deliveryEnd)} · Free inside the hospital` : 'Delivery hours: 6:30 AM – 4:00 PM · Free inside the hospital',
+hours: data ? `Delivery hours: ${to12(data.deliveryStart)} – ${to12(data.deliveryEnd)} · Free inside the hospital` : 'Delivery hours: 7:00 AM – 4:00 PM · Free inside the hospital',
 proof: s.proof, closeProof: () => this.setState({ proof: null }),
 };
 }

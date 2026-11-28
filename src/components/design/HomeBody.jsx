@@ -34,7 +34,7 @@ favs: [
 { no: '07', series: 'Coffee', img: '/images/salted-caramel-drip.webp', name: 'Salted Caramel Drip', sig: 'Sweet, salty, slow-dripped.', price: '₱120–190', tint: '#E8D2B0' }
 ].map(fx),
 stats: [
-{ v: '6AM', l: 'Open before your shift', d: 'On duty before the first shift starts, one of the earliest coffee shops open in CDO.' }, { v: '100%', l: 'Arabica beans', d: 'One bean, done properly. Smoother, sweeter coffee that holds up hot or iced.' }, { v: '12 hrs', l: 'Open daily, Mon–Sat', d: 'Twelve hours a day, six days a week: before rounds, after visiting hours, and everywhere in between.' }, { v: '4', l: 'Drink series', d: 'Coffee, Milk, Soda and Yakult series, so the non-coffee drinkers in your group are covered too.' }
+{ v: '7AM', l: 'Open before your shift', d: 'On duty from 7 AM, so you can grab a cup before rounds start.' }, { v: '100%', l: 'Arabica beans', d: 'One bean, done properly. Smoother, sweeter coffee that holds up hot or iced.' }, { v: '10 hrs', l: 'Open daily, Mon–Sat', d: 'Ten hours a day, six days a week: before rounds, after visiting hours, and everywhere in between.' }, { v: '4', l: 'Drink series', d: 'Coffee, Milk, Soda and Yakult series, so the non-coffee drinkers in your group are covered too.' }
 ],
 gallery: [
 { src: '/images/baristas-three.webp', l: 'Three Callroom baristas at the coffee cart' }, { src: '/images/sandwich.webp', l: 'Sandwich with a Callroom sticker at the kiosk' }, { src: '/images/md-night.webp', l: 'Iced coffee at MD Night' },
@@ -57,7 +57,7 @@ export default class HomeBody extends Logic {
 <span style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #1F4F4B; font-weight: 600; background: #DCEBE8; padding: 7px 12px; border-radius: 6px">
 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>2nd floor · Madonna Hospital</span>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 6.4vw, 84px); letter-spacing: -0.035em; line-height: 0.98">Your Daily Coffee Shop in CDO</h1>
-<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(22px, 2.4vw, 30px); color: #8A4F17; letter-spacing: -0.01em">Brewed Fresh from 6AM</p>
+<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(22px, 2.4vw, 30px); color: #8A4F17; letter-spacing: -0.01em">Brewed Fresh from 7AM</p>
 <p style="margin: 0; font-size: 18px; line-height: 1.6; color: #5A3A28; max-width: 520px">The Callroom is a specialty coffee shop on the second floor of Madonna Hospital in CDO, open before the first shift starts. Early rounds, long waits and quiet catch-ups all end the same way here: a properly made cup of Arabica, brewed to order.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
 <a href="/order" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 999px; background: #2B1A12; color: #F7F0E4; font-weight: 700; font-size: 16px; text-decoration: none">Order Ahead
@@ -65,7 +65,7 @@ export default class HomeBody extends Logic {
 <a href="/coffee-cart-events" style="display: inline-flex; align-items: center; min-height: 54px; padding: 0 26px; border-radius: 999px; background: #2F6F6A; color: #FFFFFF; font-weight: 700; font-size: 16px; text-decoration: none">Book the Coffee Cart</a>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 14px; color: #5A3A28">
-<span style="display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6F6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>Mon–Sat · 6AM–6PM</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6F6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>Mon–Sat · 7AM–5PM</span>
 <span style="display: inline-flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6F6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" /></svg>No powdered mixes</span>
 </div>
 </div>

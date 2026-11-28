@@ -144,7 +144,7 @@ s1: s.step === 1, s2: s.step === 2, s3: s.step === 3, s4: s.step === 4,
 modes: modes.map((m) => { const sel = m.id === (del ? 'delivery' : 'pickup'); return { ...m, isPickup: m.id === 'pickup', isDelivery: m.id === 'delivery', sel: sel ? 'true' : 'false', bg: sel ? '#F1E3CC' : '#FFFFFF', bd: sel ? '#2B1A12' : '#D6C3A5', iconBg: sel ? '#2B1A12' : '#EFE4D2', iconFg: sel ? '#F7F0E4' : '#2B1A12', pick: () => this.setState({ mode: m.id, pay: m.id === 'pickup' ? 'qrph' : s.pay, errors: {} }) }; }),
 isDelivery: del, deliveryClosed: s.settings !== null && !deliveryOpen, deliveryNote, settingsLoading: s.settings === null && HAS_BACKEND,
 timeTitle: del ? 'Delivery time' : 'Pickup time',
-timeNote: del ? `Today. Delivery runs ${deliveryHoursText(d)}.` : `${schedule.when}. Slots every 15 minutes from 6:00 AM to 5:45 PM, Mon–Sat.`,
+timeNote: del ? `Today. Delivery runs ${deliveryHoursText(d)}.` : `${schedule.when}. Slots every 15 minutes from 7:00 AM to 4:45 PM, Mon–Sat.`,
 slots: del
 ? dchoices.map((c) => { const sel = c.value === dslot; return { label: c.label, sel: sel ? 'true' : 'false', bg: sel ? '#2B1A12' : '#FFFFFF', fg: sel ? '#F7F0E4' : '#2B1A12', bd: sel ? '#2B1A12' : '#D6C3A5', pick: () => this.setState({ dslot: c.value }) }; })
 : schedule.slots.map((t) => { const sel = t === pslot; return { label: t, sel: sel ? 'true' : 'false', bg: sel ? '#2B1A12' : '#FFFFFF', fg: sel ? '#F7F0E4' : '#2B1A12', bd: sel ? '#2B1A12' : '#D6C3A5', pick: () => this.setState({ slot: t }) }; }),

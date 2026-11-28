@@ -17,11 +17,11 @@ async function getFromEndpoint(params) {
 const DAY_NAMES = { Mon: 'Mon', Tue: 'Tue', Wed: 'Wed', Thu: 'Thu', Fri: 'Fri', Sat: 'Sat', Sun: 'Sun' };
 const to12 = (hm) => { const [h, m] = String(hm).split(':').map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
 
-/** Human text for the delivery hours, e.g. "6:30 AM – 4:00 PM, Mon–Sat". */
+/** Human text for the delivery hours, e.g. "7:00 AM – 4:00 PM, Mon–Sat". */
 export function deliveryHoursText(d) {
   const days = (d?.days || ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']).map((x) => DAY_NAMES[x] || x);
   const range = days.length === 6 && days[0] === 'Mon' && days[5] === 'Sat' ? 'Mon–Sat' : days.join(', ');
-  return `${to12(d?.start || '06:30')} – ${to12(d?.end || '16:00')}, ${range}`;
+  return `${to12(d?.start || '07:00')} – ${to12(d?.end || '16:00')}, ${range}`;
 }
 
 /**

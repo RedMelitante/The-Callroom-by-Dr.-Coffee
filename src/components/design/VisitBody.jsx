@@ -10,7 +10,7 @@ renderVals() {
 const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const today = this.state.today;
 return {
-hours: days.map((d) => ({ d: d === today ? d + ' · today' : d, t: d === 'Sunday' ? 'Closed' : '6:00 AM – 6:00 PM', bg: d === today ? '#3A261B' : 'transparent', fg: d === 'Sunday' ? '#B8A28A' : '#F7F0E4', w: d === today ? '700' : '400' })),
+hours: days.map((d) => ({ d: d === today ? d + ' · today' : d, t: d === 'Sunday' ? 'Closed' : '7:00 AM – 5:00 PM', bg: d === today ? '#3A261B' : 'transparent', fg: d === 'Sunday' ? '#B8A28A' : '#F7F0E4', w: d === today ? '700' : '400' })),
 steps: [
 { n: '1', t: 'Enter from JV Serina St', b: 'Come in through the main hospital entrance.' },
 { n: '2', t: 'Head up to the 2nd floor', b: 'Head up from the main lobby. You’ll smell us before you see us.' },
@@ -93,7 +93,7 @@ export default class VisitBody extends Logic {
 <h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 26px; letter-spacing: -0.02em; line-height: 1.1">Look for the “The Callroom” sign</h3>
 <div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px; color: #EADBC4">
 <span style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px dashed #5A3A28"><span>Floor</span><strong style="color: #F7F0E4">2nd floor</strong></span>
-<span style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px dashed #5A3A28"><span>Hours</span><strong style="color: #F7F0E4">Mon–Sat · 6AM–6PM</strong></span>
+<span style="display: flex; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px dashed #5A3A28"><span>Hours</span><strong style="color: #F7F0E4">Mon–Sat · 7AM–5PM</strong></span>
 <span style="display: flex; justify-content: space-between; gap: 12px"><span>Appointment</span><strong style="color: #F7F0E4">Walk-ins welcome</strong></span>
 </div>
 <a href="tel:09327233849" style="display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1.5px solid #5A3A28; color: #F7F0E4; font-weight: 700; text-decoration: none; margin-top: 4px">Can't find us? Call 0932 723 3849</a>

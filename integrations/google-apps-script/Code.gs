@@ -347,7 +347,7 @@ const ORDER_COLUMNS = [
 const SETTINGS_DEFAULTS = [
   ['delivery_enabled', 'TRUE', 'Pause switch. FALSE hides delivery at checkout (the staff screen button changes this too).'],
   ['delivery_days', 'Mon,Tue,Wed,Thu,Fri,Sat', 'Days delivery runs (Mon,Tue,Wed,Thu,Fri,Sat,Sun).'],
-  ['delivery_start', '06:30', 'First delivery time, 24-hour HH:MM, Manila time.'],
+  ['delivery_start', '07:00', 'First delivery time, 24-hour HH:MM, Manila time.'],
   ['delivery_end', '16:00', 'Delivery stops at this time, 24-hour HH:MM.'],
   ['slot_minutes', '15', 'Length of each delivery slot, in minutes.'],
   ['max_per_slot', '6', 'Most delivery orders accepted per slot. Full slots are not offered.'],
@@ -390,7 +390,7 @@ function setup() {
   const settings = ensure('Settings');
   if (settings.getLastRow() === 0) {
     settings.getRange(1, 1, 1, 3).setValues([['key', 'value', 'what it does']]).setFontWeight('bold');
-    settings.getRange(2, 2, SETTINGS_DEFAULTS.length, 1).setNumberFormat('@'); // keep "06:30" as text
+    settings.getRange(2, 2, SETTINGS_DEFAULTS.length, 1).setNumberFormat('@'); // keep "07:00" as text
     settings.getRange(2, 1, SETTINGS_DEFAULTS.length, 3).setValues(SETTINGS_DEFAULTS);
     settings.setFrozenRows(1);
   }
@@ -494,7 +494,7 @@ function readSettings_(ss) {
   const settings = {
     deliveryEnabled: String(kv.delivery_enabled || 'TRUE').toUpperCase() !== 'FALSE',
     deliveryDays: (kv.delivery_days || 'Mon,Tue,Wed,Thu,Fri,Sat').split(',').map(function (d) { return d.trim().slice(0, 3); }),
-    deliveryStart: /^\d{1,2}:\d{2}$/.test(kv.delivery_start || '') ? kv.delivery_start : '06:30',
+    deliveryStart: /^\d{1,2}:\d{2}$/.test(kv.delivery_start || '') ? kv.delivery_start : '07:00',
     deliveryEnd: /^\d{1,2}:\d{2}$/.test(kv.delivery_end || '') ? kv.delivery_end : '16:00',
     slotMinutes: num('slot_minutes', 15),
     maxPerSlot: num('max_per_slot', 6),
