@@ -23,8 +23,8 @@ export const shopSchema = (site) => ({
     {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '06:00',
-      closes: '18:00',
+      opens: '07:00',
+      closes: '17:00',
     },
   ],
   sameAs: ['https://www.instagram.com/thecallroombydrcoffee', 'https://www.facebook.com/share/19KisJPYkX/'],

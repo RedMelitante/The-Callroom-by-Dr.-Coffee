@@ -1,6 +1,6 @@
-// Opening hours, in Manila time (UTC+8, no daylight saving): Mon–Sat 6:00 AM – 6:00 PM, closed Sundays.
-export const OPEN_HOUR = 6;
-export const CLOSE_HOUR = 18;
+// Opening hours, in Manila time (UTC+8, no daylight saving): Mon–Sat 7:00 AM – 5:00 PM, closed Sundays.
+export const OPEN_HOUR = 7;
+export const CLOSE_HOUR = 17;
 export const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 /** Current Manila wall-clock time as { day, minutes }. */
@@ -32,13 +32,13 @@ export function pickupSlots(now = manilaNow()) {
 
 /** Status pill text and colours, matching the design's open/closed pills. */
 export function status(short = false, now = manilaNow()) {
-  if (isOpen(now)) return { open: true, label: short ? 'Open · til 6PM' : 'Open · until 6PM', bg: '#DCEBE8', fg: '#1F4F4B', dot: '#2F8F6A' };
+  if (isOpen(now)) return { open: true, label: short ? 'Open · til 5PM' : 'Open · until 5PM', bg: '#DCEBE8', fg: '#1F4F4B', dot: '#2F8F6A' };
   const afterClose = now.minutes >= CLOSE_HOUR * 60;
-  const when = now.day === 0 || (now.day === 6 && afterClose) ? 'Mon 6AM' : '6AM';
+  const when = now.day === 0 || (now.day === 6 && afterClose) ? 'Mon 7AM' : '7AM';
   return { open: false, label: `Closed · opens ${when}`, bg: '#F3DCD3', fg: '#7A2E1C', dot: '#B5432A' };
 }
 
-/** Pickup day and slots: today if there is still time, otherwise the next opening day from 6:00 AM. */
+/** Pickup day and slots: today if there is still time, otherwise the next opening day from 7:00 AM. */
 export function pickupSchedule(now = manilaNow()) {
   const today = pickupSlots(now);
   if (today.length) return { when: 'Today', heading: 'Pick a time today', slots: ['ASAP · ~15 min', ...today] };

@@ -39,7 +39,7 @@ export default class SiteFooter extends Logic {
 <div style="display: flex; flex-direction: column; gap: 12px">
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #E0A458">Hours</span>
 <span style="font-size: 15px; color: #F7F0E4">Monday – Saturday</span>
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: #F7F0E4">6:00 AM – 6:00 PM</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; color: #F7F0E4">7:00 AM – 5:00 PM</span>
 <span style="font-size: 14px">Closed Sundays</span>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px">

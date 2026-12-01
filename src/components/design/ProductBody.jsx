@@ -136,7 +136,7 @@ export default class ProductBody extends Logic {
 </div>
 <a href="/cart" onClick={addToOrder} style="flex: 1 1 220px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 24px; border-radius: 999px; background: #E0A458; color: #2B1A12; font-weight: 800; font-size: 17px; text-decoration: none">Add to order · {total}</a>
 </div>
-<p style="margin: 0; font-size: 14px; color: #5A3A28; display: flex; gap: 8px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6F6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>Pickup only · 2nd floor kiosk, Madonna Hospital</p>
+<p style="margin: 0; font-size: 14px; color: #5A3A28; display: flex; gap: 8px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F6F6A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" /></svg>Pickup at the 2nd floor kiosk, or free delivery inside Madonna Hospital</p>
 </div>
 </div>
 </div>

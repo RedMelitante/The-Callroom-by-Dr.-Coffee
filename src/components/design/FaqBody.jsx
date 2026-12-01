@@ -7,7 +7,7 @@ renderVals() {
 const old = [
 { no: '01', title: 'Visiting', items: [
 { q: 'Where exactly are you located?', a: 'We’re on the 2nd floor of Madonna Hospital along JV Serina Street in Cagayan de Oro (CDO). Head up from the main lobby — you’ll smell us before you see us.' },
-{ q: 'Are you open now? What are your hours?', a: 'We’re open Monday to Saturday, 6:00 AM to 6:00 PM, and closed on Sundays. That makes us one of the earliest coffee shops open in CDO.' },
+{ q: 'Are you open now? What are your hours?', a: 'We’re open Monday to Saturday, 7:00 AM to 5:00 PM, and closed on Sundays.' },
 { q: 'Do I need to be a patient or hospital staff to buy coffee?', a: 'Not at all. We’re open to everyone — walk in whether you’re visiting, working nearby, or just passing through.' },
 { q: 'Do you have seating?', a: 'Yes, there’s seating at the shop. It’s a small space, so during shift changes it fills quickly.' }
 ] },
@@ -28,7 +28,7 @@ const old = [
 ];
 const faqs = [
 { q: 'Where is The Callroom located?', a: 'We are located on the 2nd Floor of Madonna Hospital along JV Serina Street, Cagayan de Oro City, Misamis Oriental.' },
-{ q: 'What are your operating hours?', a: '', list: [{ k: 'Monday – Saturday:', v: '6:00 AM – 6:00 PM (18:00)' }, { k: 'Sunday:', v: 'Closed' }] },
+{ q: 'What are your operating hours?', a: '', list: [{ k: 'Monday – Saturday:', v: '7:00 AM – 5:00 PM (17:00)' }, { k: 'Sunday:', v: 'Closed' }] },
 { q: 'What types of drinks do you offer?', a: 'We serve a wide variety of handcrafted beverages, including:', list: [
 { k: 'Espresso & Basic Coffee:', v: 'Freshly brewed Arabica coffee, Spanish Stimu-Latte, White Coat Mocha, Salted Caramel Drip, and classic brews.' },
 { k: 'Milk Series:', v: 'Caramel, Strawberry, and Chocolate Milk options.' },

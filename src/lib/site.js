@@ -40,9 +40,12 @@ export const FORMS_ENDPOINT = import.meta.env.PUBLIC_FORMS_ENDPOINT || '';
 // email-app hand-off instead (To CONTACT.email, CC REQUESTS_CC).
 export const FORMS_HANDLES_ORDERS = true;
 
-// Online payment (GCash, Maya, card) needs a payment provider connected through the backend.
-// Until then, customers choose how they will pay and pay at the kiosk; card details are never collected.
-export const ONLINE_PAYMENTS = false;
+// Payment: our own static QR Ph code (GCash, Maya or any bank app), checked by staff by hand,
+// plus cash on delivery for in-hospital delivery orders. No payment gateway yet.
+// To replace the QR, swap public/images/qrph-gcash.png (keep the name) and update the
+// account name here or in the Settings tab of the orders Sheet (qr_account_name).
+export const QR_IMAGE = '/images/qrph-gcash.png';
+export const QR_ACCOUNT_NAME = 'R** AD***N M. · GCash';
 
 // Customer accounts need the backend's auth. Until then, My account shows orders, bookings and
 // details saved in this browser, and the sign-in / register forms stay hidden.

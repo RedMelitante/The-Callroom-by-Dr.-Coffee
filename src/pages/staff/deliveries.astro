@@ -1,0 +1,8 @@
+---
+import StaffLayout from '../../layouts/StaffLayout.astro';
+import StaffDeliveriesBody from '../../components/design/StaffDeliveriesBody.jsx';
+---
+
+<StaffLayout title="Today's orders">
+  <StaffDeliveriesBody client:load />
+</StaffLayout>

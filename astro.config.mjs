@@ -14,7 +14,7 @@ export default defineConfig({
     preact(),
     sitemap({
       // Leave out private pages and the old-URL redirects
-      filter: (page) => !/\/(cart|checkout|account|order\/confirmed|coffee-cart|frequently-asked-questions|shop)$/.test(page),
+      filter: (page) => !/\/(cart|checkout|account|order\/confirmed|order\/delivery|coffee-cart|frequently-asked-questions|shop)$/.test(page) && !/\/staff(\/|$)/.test(page),
     }),
     cloudflareRedirects(),
   ],

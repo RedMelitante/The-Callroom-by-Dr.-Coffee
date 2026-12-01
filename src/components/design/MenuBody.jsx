@@ -41,9 +41,9 @@ export default class MenuBody extends Logic {
 
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
 <div style="display: flex; flex-direction: column; gap: 10px">
-<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2F6F6A; font-weight: 600">Order ahead · pickup only</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2F6F6A; font-weight: 600">Order ahead · pickup or free in-hospital delivery</span>
 <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(40px, 5.5vw, 68px); letter-spacing: -0.03em; line-height: 1">Order Ahead</h1>
-<p style="margin: 0; font-size: 17px; color: #5A3A28; line-height: 1.6; max-width: 520px">Pick your drink, choose a time, collect it at the 2nd floor kiosk. Prices shown from smallest to largest size.</p>
+<p style="margin: 0; font-size: 17px; color: #5A3A28; line-height: 1.6; max-width: 520px">Pick your drink, choose a time, then collect it at the 2nd floor kiosk or have it delivered free inside Madonna Hospital. Prices shown from smallest to largest size.</p>
 </div>
 <div style="display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: #FFFBF4; border: 1px solid #E3D5BF; font-size: 14px">
 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2F6F6A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>

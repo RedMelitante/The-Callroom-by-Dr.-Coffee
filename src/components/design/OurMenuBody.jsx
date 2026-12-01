@@ -59,7 +59,7 @@ export default class OurMenuBody extends Logic {
 <span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #5A3A28">Rx notes</span>
 <span style="display: flex; justify-content: space-between; gap: 12px"><span>Oat milk, any coffee</span><strong style="font-family: 'IBM Plex Mono', monospace">+₱20</strong></span>
 <span style="display: flex; justify-content: space-between; gap: 12px"><span>Sizes</span><strong>Regular · Large</strong></span>
-<span style="display: flex; justify-content: space-between; gap: 12px"><span>Hours</span><strong>Mon–Sat · 6AM–6PM</strong></span>
+<span style="display: flex; justify-content: space-between; gap: 12px"><span>Hours</span><strong>Mon–Sat · 7AM–5PM</strong></span>
 </div>
 </div>
 </section>
