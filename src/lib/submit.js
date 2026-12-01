@@ -35,30 +35,11 @@ export async function sendRequest(kind, subject, lines, payload) {
   return { via: 'email' };
 }
 
-/** Whether a saved booking can be cancelled from this browser (it was sent to the script, which returned a code). */
-export const canCancelOnline = (booking) => !!(FORMS_ENDPOINT && booking && booking.bookingId && booking.cancelToken);
-
-/** Cancels a coffee cart booking through the Apps Script (action "cancel"). */
-export async function cancelBooking(booking, reason = '') {
-  if (!canCancelOnline(booking)) throw new Error("This booking can't be cancelled online. Please call or message us.");
-  return postToEndpoint({ action: 'cancel', bookingId: booking.bookingId, cancelToken: booking.cancelToken, reason });
-}
-
 const STORE = 'callroom:history:v1';
 export function remember(kind, record) {
   try {
     const all = JSON.parse(localStorage.getItem(STORE) || '{}');
     all[kind] = [record, ...(all[kind] || [])].slice(0, 20);
-    localStorage.setItem(STORE, JSON.stringify(all));
-  } catch {
-    /* ignore */
-  }
-}
-/** Updates saved records of `kind` that match `test`, merging in `patch`. */
-export function updateHistory(kind, test, patch) {
-  try {
-    const all = JSON.parse(localStorage.getItem(STORE) || '{}');
-    all[kind] = (all[kind] || []).map((r) => (test(r) ? { ...r, ...patch } : r));
     localStorage.setItem(STORE, JSON.stringify(all));
   } catch {
     /* ignore */

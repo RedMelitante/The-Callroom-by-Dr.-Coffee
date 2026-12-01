@@ -5,7 +5,6 @@
 | What | How it works |
 | --- | --- |
 | **Coffee cart booking** (`book`) | Yellow **PENDING** event on the cart calendar (`CONFIG.calendarId`), plus an email to `CONFIG.notifyEmail` |
-| **Booking cancellation** (`cancel`, from My account) | The event turns red ("CANCELLED"), plus an email |
 | **Order: pickup or in-hospital delivery** (`order`) | Saved in the **orders Sheet**, plus an email to `CONFIG.notifyEmail`. Customers who gave an email get updates |
 | **Order numbers** (`reserve`) | CR-1001, CR-1002, … reserved before the QR payment step |
 | **Delivery settings / order status** (`settings`, `status`) | Read by checkout and the confirmation pages |
